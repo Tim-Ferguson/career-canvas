@@ -107,11 +107,13 @@ describe('local resume library', () => {
     assert.equal(empty.status, 'empty')
     assert.equal(empty.library.documents.length, 1)
     const { profile } = empty.library.documents[0]!
-    assert.equal(profile.name, 'Tim Ferguson')
+    assert.equal(profile.name, 'Timo F')
+    assert.equal(empty.library.documents[0]!.sections.find((section) => section.kind === 'experience')!.entries[0]!.organization, 'Stealth')
+    assert.doesNotMatch(JSON.stringify(empty.library), /tim ferguson|pandora|simplecast|adswizz|sirius/i)
     assert.equal(profile.email, '[email redacted]')
     assert.equal(profile.phone, '[phone redacted]')
     assert.doesNotMatch(JSON.stringify(empty.library), /@|\d{3}[-. )]\s?\d{3}[-. ]\d{4}/)
-    assert.notEqual(loadLibraryResult({ getItem: () => '{bad json' }).library.documents[0]!.profile.name, 'Tim Ferguson')
+    assert.notEqual(loadLibraryResult({ getItem: () => '{bad json' }).library.documents[0]!.profile.name, 'Timo F')
   })
 
   it('seeds owner resumes first, activates the first added, and never duplicates them', () => {

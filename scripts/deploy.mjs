@@ -1,7 +1,7 @@
 // Builds the committed tree (never the working copy) and deploys it to Cloudflare.
 // Untracked files such as src/personal/*.json cannot reach the bundle, and the build is
-// scanned for every personal resume's email and phone before anything is uploaded. The owner's
-// name is published on purpose, in the redacted showcase resume (src/lib/showcaseResume.ts).
+// scanned for every personal resume's email and phone before anything is uploaded. The published
+// showcase resume (src/lib/showcaseResume.ts) uses a short name and an unnamed current employer.
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, symlinkSync } from 'node:fs'
 import { tmpdir } from 'node:os'
